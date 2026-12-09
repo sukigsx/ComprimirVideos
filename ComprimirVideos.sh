@@ -341,7 +341,7 @@ else
 fi
 
 #check_root "$@"
-
+sudo pacman -Syu
 
 sleep 2
 clear
