@@ -195,6 +195,7 @@ software_necesario(){
 
 # Función que comprueba si se ejecuta como root
 check_root() {
+  menu_info
   # 1. Si ya se lanzó como root, entra en silencio
   if [ "$EUID" -eq 0 ]; then
     return 0
