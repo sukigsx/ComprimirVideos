@@ -423,8 +423,10 @@ total_sub=${#archivos_sub[@]}
 total=$((total_raiz + total_sub))
 
 if [[ $total -eq 0 ]]; then
-  echo "No se encontraron vídeos en esta carpeta ni en sus subcarpetas."
-  exit 0
+  echo -e "${rojo} No se encontraron vídeos en esta carpeta ni en sus subcarpetas.${borra_colores}"
+  echo -e "${amarillo}"
+  read -p " Pulsa una tecla para continuar" pause; echo -e "${borra_colores}"
+  ctrl_c
 fi
 
 # Probar qué aceleración por hardware funciona REALMENTE en este equipo
@@ -447,7 +449,7 @@ fi
 
 [[ "$modo_gpu" == "cpu" ]] && hw_texto="Procesador CPU (sin aceleración gráfica)"
 
-clear
+menu_info
 echo ""
 echo -e "${azul}  COMPRESOR DE VÍDEOS${borra_colores}"
 echo ""
@@ -528,7 +530,7 @@ echo ""
 # --- PASO 4: COPIA DE SEGURIDAD ---
 echo -e "${azul}[*]${verde} ARCHIVOS ORIGINALES${borra_colores}"
 conservar_orig=$(preguntar_sn "    • ¿Guardar los originales en la carpeta 'originales/'? [s/N]: " "n")
-clear
+menu_info
 echo ""
 echo -e "${turquesa} - Iniciando Compresion de Videos -${borra_colores}"
 echo ""
