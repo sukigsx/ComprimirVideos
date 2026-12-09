@@ -348,46 +348,6 @@ clear
 menu_info
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # ESTE ES EL SCRIPT EN CUESTION
 # --- PROTECCIÓN DE SEGURIDAD ---
 if [[ "$(pwd)" == "/" || "$(pwd)" == "$HOME" ]]; then
