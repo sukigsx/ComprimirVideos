@@ -195,36 +195,42 @@ software_necesario(){
 
 # Función que comprueba si se ejecuta como root
 check_root() {
-    #clear
-    #menu_info
-  if [ "$EUID" -ne 0 ]; then
-    #echo ""
-    #echo -e "${amarillo} Se necesita privilegios de root ingresa la contraseña.${borra_colores}"
+  # 1. Si ya se lanzó como root, entra en silencio
+  if [ "$EUID" -eq 0 ]; then
+    return 0
+  fi
 
-    # Pedir contraseña para sudo
-    #echo -e ""
+  # Obtenemos la ruta absoluta del script para que sudo nunca falle al buscarlo
+  local script_path
+  script_path="$(realpath "$0")"
 
-    # Validar contraseña mediante sudo -v (verifica sin ejecutar comando)
-    if sudo -v; then
-      echo ""
-      echo -e "${verde} Autenticación correcta. Ejecutando como root...${borra_colores}"; sleep 2
-      # Reejecuta el script como root
-      #exec sudo "$0" "$@"
-    else
-      clear
-      menu_info
-      echo -e "${rojo} Contraseña incorrecta o acceso denegado. Saliendo del script.${borra_colores}"
-      echo ""
-      echo -e "${azul} Listado de los paquetes necesarios para poder ejecutar el script:${borra_colores}"
-      for elemento in "${requeridos[@]}"; do
-        echo -e "     $elemento"
-      done
-      echo ""
-      echo -e "${azul} GRACIAS POR UTILIZAR MI SCRIPT${borra_colores}"
-     echo ""; exit
-    fi
+  # 2. Si tienes la sesión de sudo en caché, escala a root en silencio
+  if sudo -n true 2>/dev/null; then
+    exec sudo bash "$script_path" "$@"
+  fi
+
+  # 3. Si NO eres root Y NO tienes sesión activa: avisamos y pedimos contraseña
+  clear
+  echo -e "${amarillo} Este script necesita permisos de administrador (sudo)${borra_colores}"
+  echo -e "${amarillo} para ejecutar los comados de compresion.${borra_colores}"
+  echo -e "${amarillo} Por favor, introduce tu contraseña a continuación:${borra_colores}"
+  echo ""
+
+  if sudo -v; then
+    echo ""
+    echo -e "${verde} Autenticación correcta. Iniciando script como root...${borra_colores}"
+    sleep 1
+    exec sudo bash "$script_path" "$@"
+  else
+    clear
+    menu_info
+    echo -e "${rojo} Contraseña incorrecta o acceso denegado. Saliendo del script.${borra_colores}"
+    echo ""
+    sleep 3
+    ctrl_c
   fi
 }
+
 
 # Funcion de detectar sistema de paquetado para instalar
 paqueteria(){
@@ -335,7 +341,8 @@ else
     fi
 fi
 
-check_root
+check_root "$@"
+
 
 sleep 2
 clear
