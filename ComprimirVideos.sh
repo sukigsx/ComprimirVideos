@@ -41,10 +41,10 @@ requeridos=(
     # Requeridos para el script en si
     [ffmpeg]="ffmpeg/ffmpeg/ffmpeg"
     [ffprobe]="ffmpg/ffmpg/ffmpg"
-    [dos]="dos"
-    [uno]="uno"
-    [2]="2"
-    [3]="3"
+    #[dos]="dos"
+    #[uno]="uno"
+    #[2]="2"
+    #[3]="3"
 )
 ###########################
 ## FUNCIONES PRINCIPALES ##
