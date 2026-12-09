@@ -41,8 +41,6 @@ requeridos=(
     # Requeridos para el script en si
     [ffmpeg]="ffmpeg/ffmpeg/ffmpeg"
     [ffprobe]="ffmpg/ffmpg/ffmpg"
-    [duf]="duf/duf/duf"
-    [3]="3"
 )
 ###########################
 ## FUNCIONES PRINCIPALES ##
