@@ -73,22 +73,20 @@ El asistente te guiará paso a paso:
 ---
 ## 🚀 Instalación
 
-1. Clona este repositorio o descarga el script:
+- Clona este repositorio o descarga el script:
    ```bash
-   git clone https://github.com
-   cd vidopt
+   git clone https://github.com/sukigsx/ComprimirVideos.git
+   cd ComprimirVideos
+   chmod +x ComprimirVideos.sh
+   ./ComprimirVideos.sh
    ```
 
-2. Muévelo a tu carpeta de binarios locales (`~/.local/bin`) y dale permisos de ejecución:
+- Tambien puedes descargar el script directamente con WGET:
    ```bash
-   mkdir -p ~/.local/bin
-   cp vidopt.sh ~/.local/bin/vidopt
-   chmod +x ~/.local/bin/vidopt
+   wget -O ComprimirVideos.sh.sh https://raw.githubusercontent.com/sukigsx/ComprimirVideos/refs/heads/main/ComprimirVideos.sh && chmod +x ComprimirVideos.sh
    ```
 
-3. *(Opcional)* Asegúrate de que `~/.local/bin` esté en tu `PATH` añadiendo esta línea a tu `~/.bashrc` o `~/.zshrc`:
-   ```bash
-   export PATH="$HOME/.local/bin:$PATH"
-   ```
+- Utilizando mi script de ( ejecutar_scripts )
+   https://github.com/sukigsx/ejecutar_scripts/tree/main
 
 ---
