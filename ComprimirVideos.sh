@@ -195,7 +195,6 @@ software_necesario(){
 
 # Función que comprueba si se ejecuta como root
 check_root() {
-  menu_info
   # 1. Si ya se lanzó como root, entra en silencio
   if [ "$EUID" -eq 0 ]; then
     return 0
@@ -211,7 +210,7 @@ check_root() {
   fi
 
   # 3. Si NO eres root Y NO tienes sesión activa: avisamos y pedimos contraseña
-  clear
+  echo ""
   echo -e "${amarillo} Este script necesita permisos de administrador (sudo)${borra_colores}"
   echo -e "${amarillo} para ejecutar los comados de compresion.${borra_colores}"
   echo -e "${amarillo} Por favor, introduce tu contraseña a continuación:${borra_colores}"
@@ -223,8 +222,7 @@ check_root() {
     sleep 1
     exec sudo bash "$script_path" "$@"
   else
-    clear
-    menu_info
+    echo ""
     echo -e "${rojo} Contraseña incorrecta o acceso denegado. Saliendo del script.${borra_colores}"
     echo ""
     sleep 3
