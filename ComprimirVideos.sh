@@ -172,9 +172,8 @@ software_necesario(){
                 done
 
                 echo ""
-                echo -e " ${rojo}No se puede ejecutar el script sin todo el software necesario.${borra_colores}"
-                echo "estou quiiii"; read p
-                exit 1
+                echo -e " ${rojo}No se puede ejecutar el script sin todo el software necesario.${borra_colores}\n Pulsa una tecla para continuar"; read pause
+                ctrl_c
             else
                 echo -e "${amarillo} Se necesita instalar ${borra_colores}$comando${amarillo} para la ejecucion del script${borra_colores}"
                 echo " Instalando $paquete_real. Intento $contador/3."
@@ -194,34 +193,6 @@ software_necesario(){
     echo -e "${azul} Todo el software ${verde}OK${borra_colores}"
     software="SI"
 }
-
-# Función que comprueba si se ejecuta como root
-check_sudo() {
-  # 1. Si por casualidad ya eres root o ya tienes la sesión de sudo en caché, sale en silencio
-  if [ "$EUID" -eq 0 ] || sudo -n true 2>/dev/null; then
-    return 0
-  fi
-
-  # 2. Si NO tienes sesión activa: avisamos y pedimos contraseña UNA vez
-  echo ""
-  echo -e "${amarillo} Este script necesita permisos de administrador (sudo) para ejecutar los comandos especiales.${borra_colores}"
-  echo -e "${amarillo} Por favor, introduce tu contraseña a continuación:${borra_colores}"
-  echo ""
-
-  # sudo -v valida tu clave y la guarda en caché en esta terminal
-  if sudo -v; then
-    echo ""
-    echo -e "${verde} Autenticación correcta. Continuando con el script...${borra_colores}"
-    sleep 1
-  else
-    echo -e "${rojo} Contraseña incorrecta o acceso denegado. Saliendo del script.${borra_colores}"
-    echo ""
-    read -p " Pulsa una tecla para continuar" pause
-    ctrl_c
-  fi
-}
-
-
 
 # Funcion de detectar sistema de paquetado para instalar
 paqueteria(){
@@ -332,7 +303,6 @@ else
     fi
 fi
 
-#check_root "$@"
 sleep 2
 clear
 menu_info
