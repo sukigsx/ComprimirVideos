@@ -335,6 +335,8 @@ else
     fi
 fi
 
+check_root
+
 sleep 2
 clear
 menu_info
