@@ -43,6 +43,8 @@ requeridos=(
     [ffprobe]="ffmpg/ffmpg/ffmpg"
     [dos]="dos"
     [uno]="uno"
+    [2]="2"
+    [3]="3"
 )
 ###########################
 ## FUNCIONES PRINCIPALES ##
@@ -165,7 +167,7 @@ software_necesario(){
                 break
             else
                 echo -e "${amarillo} Se necesita instalar ${borra_colores}$comando${amarillo} para la ejecucion del script${borra_colores}"
-                echo " Instalando $paquete_real. Intento $contador/3."#; sleep 2
+                echo " Instalando $paquete_real. Intento $contador/3." #; sleep 2
 
                 # Ejecución de la instalación silenciosa
                 $instalar "$paquete_real" &>/dev/null
