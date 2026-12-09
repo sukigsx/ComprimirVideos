@@ -383,9 +383,9 @@ menu_info
 # ESTE ES EL SCRIPT EN CUESTION
 # --- PROTECCIÓN DE SEGURIDAD ---
 if [[ "$(pwd)" == "/" || "$(pwd)" == "$HOME" ]]; then
-  echo "⚠️  ERROR DE SEGURIDAD: No puedes ejecutar este script directamente en '/' ni en tu carpeta personal ($HOME)."
-  echo "   Entra primero dentro de la carpeta donde estén tus vídeos (ej. cd ~/Vídeos/Vacaciones) y vuelve a lanzarlo."
-  read p; exit 1
+  echo -e "${rojo} ERROR DE SEGURIDAD:${amarillo} No puedes ejecutar este script directamente en '/' ni en tu carpeta personal ($HOME)."
+  echo -e "${turquesa} NOTA: Entra primero dentro de la carpeta donde estén tus vídeos (ej. cd ~/Vídeos/Vacaciones) y vuelve a lanzarlo.${borra_colores}"
+  read " Pulsa una tecla para continuar" p; ctrl_c
 fi
 
 
@@ -458,6 +458,7 @@ fi
 
 [[ "$modo_gpu" == "cpu" ]] && hw_texto="Procesador CPU (sin aceleración gráfica)"
 
+clear
 menu_info
 echo ""
 echo -e "${azul}  COMPRESOR DE VÍDEOS${borra_colores}"
@@ -539,6 +540,7 @@ echo ""
 # --- PASO 4: COPIA DE SEGURIDAD ---
 echo -e "${azul}[*]${verde} ARCHIVOS ORIGINALES${borra_colores}"
 conservar_orig=$(preguntar_sn "    • ¿Guardar los originales en la carpeta 'originales/'? [s/N]: " "n")
+clear
 menu_info
 echo ""
 echo -e "${turquesa} - Iniciando Compresion de Videos -${borra_colores}"
