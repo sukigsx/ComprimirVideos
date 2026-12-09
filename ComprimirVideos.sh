@@ -178,9 +178,9 @@ software_necesario(){
 
         # Mostramos el estado individual de cada paquete al terminar su comprobación
         if [ $fallo_actual -eq 0 ]; then
-            echo -e " [${verde}ok${borra_colores}] $comando ($paquete_real)."; sleep 2
+            echo -e " [${verde}ok${borra_colores}] $comando ($paquete_real)."
         else
-            echo -e " [${rojo}FALLO${borra_colores}] $comando ($paquete_real)."; sleep 2
+            echo -e " [${rojo}FALLO${borra_colores}] $comando ($paquete_real)."
         fi
     done
 
