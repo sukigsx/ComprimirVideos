@@ -175,9 +175,8 @@ software_necesario(){
                 echo -e " ${rojo}No se puede ejecutar el script sin todo el software necesario.${borra_colores}\n Pulsa una tecla para continuar"; read pause
                 ctrl_c
             else
-                sleep 5
                 echo -e "${amarillo} Se necesita instalar ${borra_colores}$comando${amarillo} para la ejecucion del script${borra_colores}"
-                echo " Instalando $paquete_real. Intento $contador/3."
+                echo " Instalando $paquete_real. Intento $contador/3."; sleep 2
 
                 # Ejecución de la instalación silenciosa
                 $instalar "$paquete_real" &>/dev/null
