@@ -194,41 +194,31 @@ software_necesario(){
 }
 
 # Función que comprueba si se ejecuta como root
-check_root() {
-  # 1. Si ya se lanzó como root, entra en silencio
-  if [ "$EUID" -eq 0 ]; then
+check_sudo() {
+  # 1. Si por casualidad ya eres root o ya tienes la sesión de sudo en caché, sale en silencio
+  if [ "$EUID" -eq 0 ] || sudo -n true 2>/dev/null; then
     return 0
   fi
 
-  # Obtenemos la ruta absoluta del script para que sudo nunca falle al buscarlo
-  local script_path
-  script_path="$(realpath "$0")"
-
-  # 2. Si tienes la sesión de sudo en caché, escala a root en silencio
-  if sudo -n true 2>/dev/null; then
-    exec sudo bash "$script_path" "$@"
-  fi
-
-  # 3. Si NO eres root Y NO tienes sesión activa: avisamos y pedimos contraseña
+  # 2. Si NO tienes sesión activa: avisamos y pedimos contraseña UNA vez
   echo ""
-  echo -e "${amarillo} Este script necesita permisos de administrador (sudo)${borra_colores}"
-  echo -e "${amarillo} para ejecutar los comados de compresion.${borra_colores}"
+  echo -e "${amarillo} Este script necesita permisos de administrador (sudo) para ejecutar los comandos especiales.${borra_colores}"
   echo -e "${amarillo} Por favor, introduce tu contraseña a continuación:${borra_colores}"
   echo ""
 
+  # sudo -v valida tu clave y la guarda en caché en esta terminal
   if sudo -v; then
     echo ""
-    echo -e "${verde} Autenticación correcta. Iniciando script como root...${borra_colores}"
+    echo -e "${verde} Autenticación correcta. Continuando con el script...${borra_colores}"
     sleep 1
-    exec sudo bash "$script_path" "$@"
   else
-    echo ""
     echo -e "${rojo} Contraseña incorrecta o acceso denegado. Saliendo del script.${borra_colores}"
     echo ""
-    sleep 3
+    read -p " Pulsa una tecla para continuar" pause
     ctrl_c
   fi
 }
+
 
 
 # Funcion de detectar sistema de paquetado para instalar
@@ -341,8 +331,6 @@ else
 fi
 
 #check_root "$@"
-sudo pacman -Syu
-
 sleep 2
 clear
 menu_info
