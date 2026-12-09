@@ -41,6 +41,7 @@ requeridos=(
     # Requeridos para el script en si
     [ffmpeg]="ffmpeg/ffmpeg/ffmpeg"
     [ffprobe]="ffmpg/ffmpg/ffmpg"
+    [pepitogrillo]="p/p/p"
 )
 ###########################
 ## FUNCIONES PRINCIPALES ##
