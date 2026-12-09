@@ -381,6 +381,15 @@ menu_info
 
 
 # ESTE ES EL SCRIPT EN CUESTION
+# --- PROTECCIÓN DE SEGURIDAD ---
+if [[ "$(pwd)" == "/" || "$(pwd)" == "$HOME" ]]; then
+  echo "⚠️  ERROR DE SEGURIDAD: No puedes ejecutar este script directamente en '/' ni en tu carpeta personal ($HOME)."
+  echo "   Entra primero dentro de la carpeta donde estén tus vídeos (ej. cd ~/Vídeos/Vacaciones) y vuelve a lanzarlo."
+  read p; exit 1
+fi
+
+
+
 # --- FUNCIONES DE VALIDACIÓN ---
 preguntar_sn() {
   local mensaje="$1"
