@@ -385,7 +385,7 @@ menu_info
 if [[ "$(pwd)" == "/" || "$(pwd)" == "$HOME" ]]; then
   echo -e "${rojo} ERROR DE SEGURIDAD:${amarillo} No puedes ejecutar este script directamente en '/' ni en tu carpeta personal ($HOME)."
   echo -e "${turquesa} NOTA: Entra primero dentro de la carpeta donde estén tus vídeos (ej. cd ~/Vídeos/Vacaciones) y vuelve a lanzarlo.${borra_colores}"
-  read " Pulsa una tecla para continuar" p; ctrl_c
+  read -p " Pulsa una tecla para continuar" p; ctrl_c
 fi
 
 
