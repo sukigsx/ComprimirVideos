@@ -410,12 +410,12 @@ fi
 modo_gpu="cpu"
 vaapi_dev=""
 
-if command -v nvidia-smi &> /dev/null && sudo ffmpeg -hide_banner -loglevel error -f lavfi -i color=c=black:s=256x256:d=0.1 -c:v h264_nvenc -f null - 2>/dev/null; then
+if command -v nvidia-smi &> /dev/null && ffmpeg -hide_banner -loglevel error -f lavfi -i color=c=black:s=256x256:d=0.1 -c:v h264_nvenc -f null - 2>/dev/null; then
   modo_gpu="nvidia"
   hw_texto="Gráfica NVIDIA (NVENC)"
 else
   for dev in /dev/dri/renderD*; do
-    if [[ -e "$dev" ]] && sudo ffmpeg -hide_banner -loglevel error -init_hw_device vaapi=va:"$dev" -filter_hw_device va -f lavfi -i color=c=black:s=256x256:d=0.1 -vf 'format=nv12,hwupload' -c:v h264_vaapi -f null - 2>/dev/null; then
+    if [[ -e "$dev" ]] && ffmpeg -hide_banner -loglevel error -init_hw_device vaapi=va:"$dev" -filter_hw_device va -f lavfi -i color=c=black:s=256x256:d=0.1 -vf 'format=nv12,hwupload' -c:v h264_vaapi -f null - 2>/dev/null; then
       modo_gpu="vaapi"
       vaapi_dev="$dev"
       hw_texto="Gráfica Intel/AMD (VA-API en $vaapi_dev)"
@@ -625,7 +625,7 @@ for ruta_completa in "${archivos[@]}"; do
   echo -e "${turquesa} ----------------------------------- ${borra_colores}"
   echo "[$actual/$total] Procesando: $ruta_limpia -> $nueva_ruta"
 
-  sudo ffmpeg -nostdin -loglevel error -stats $hw_args -i "$ruta_limpia" -vf "$filtro_vf" $codec_video $codec_audio "$temp_ruta"
+  ffmpeg -nostdin -loglevel error -stats $hw_args -i "$ruta_limpia" -vf "$filtro_vf" $codec_video $codec_audio "$temp_ruta"
   estado_ffmpeg=$?
 
   # Comprobar si FFmpeg acabó bien O si el archivo generado es válido
