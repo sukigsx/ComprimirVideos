@@ -141,6 +141,121 @@ software_necesario(){
     echo -e "${azul} Comprobando el software necesario.${borra_colores}"
     echo ""
 
+    # Array para acumular los paquetes que fallen
+    local faltantes=()
+
+    for comando in "${!requeridos[@]}"; do
+        # Evaluamos si el valor de la matriz contiene variantes por barra '/'
+        if [[ "${requeridos[$comando]}" == *"/"* ]]; then
+            paquete_real=$(echo "${requeridos[$comando]}" | cut -d'/' -f$idx_distro)
+        else
+            paquete_real="${requeridos[$comando]}"
+        fi
+
+        command -v "$comando" &>/dev/null
+        sino=$?
+        contador=1
+        fallo_actual=0
+
+        while [ $sino -ne 0 ]; do
+            if [ $contador -ge 4 ] || [ "$conexion" = "no" ]; then
+                # En lugar de abortar aquí, guardamos el paquete y salimos del while
+                faltantes+=("$paquete_real")
+                fallo_actual=1
+                break
+            else
+                echo -e "${amarillo} Se necesita instalar ${borra_colores}$comando${amarillo} para la ejecucion del script${borra_colores}"
+                echo " Instalando $paquete_real. Intento $contador/3."; sleep 2
+
+                # Ejecución de la instalación silenciosa
+                $instalar "$paquete_real" &>/dev/null
+
+                ((contador++))
+                command -v "$comando" &>/dev/null
+                sino=$?
+            fi
+        done
+
+        # Mostramos el estado individual de cada paquete al terminar su comprobación
+        if [ $fallo_actual -eq 0 ]; then
+            echo -e " [${verde}ok${borra_colores}] $comando ($paquete_real)."
+        else
+            echo -e " [${rojo}FALLO${borra_colores}] $comando ($paquete_real)."
+        fi
+    done
+
+    # Al finalizar TODO el bucle, comprobamos si el array 'faltantes' tiene elementos
+    if [ ${#faltantes[@]} -gt 0 ]; then
+        clear
+        menu_info
+        echo -e " ${amarillo}NO se puede ejecutar el script sin los paquetes necesarios: ${rojo}${faltantes[*]}${amarillo}.${borra_colores}"
+        echo -e " ${amarillo}NO se han podido instalar: ${rojo}${faltantes[*]}${amarillo}.${borra_colores}"
+        echo -e " ${amarillo}Inténtelo usted manualmente con:${borra_colores}"
+        echo -e "   $instalar ${faltantes[*]}"
+        echo ""
+        echo -e "${azul} Listado de los paquetes necesarios para poder ejecutar el script:${borra_colores}"
+
+        for cmd_lista in "${!requeridos[@]}"; do
+            if [[ "${requeridos[$cmd_lista]}" == *"/"* ]]; then
+                echo -e "     $(echo "${requeridos[$cmd_lista]}" | cut -d'/' -f$idx_distro)"
+            else
+                echo -e "     ${requeridos[$cmd_lista]}"
+            fi
+        done
+
+        echo ""
+        echo -e " ${rojo}No se puede ejecutar el script sin todo el software necesario.${borra_colores}\n Pulsa una tecla para continuar"; read pause
+        ctrl_c
+    fi
+
+    echo ""
+    echo -e "${azul} Todo el software ${verde}OK${borra_colores}"
+    software="SI"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Funcion para comprobar el software necesario
+software_necesario_original(){
+    # Detectamos la paqueteria y establecemos el idx_distro antes de evaluar la matriz
+    paqueteria
+
+    echo ""
+    echo -e "${azul} Comprobando el software necesario.${borra_colores}"
+    echo ""
+
     for comando in "${!requeridos[@]}"; do
         # Evaluamos si el valor de la matriz contiene variantes por barra '/'
         if [[ "${requeridos[$comando]}" == *"/"* ]]; then
