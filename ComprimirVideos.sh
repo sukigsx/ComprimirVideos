@@ -652,13 +652,13 @@ for ruta_completa in "${archivos[@]}"; do
       [[ "$ruta_limpia" != "$nueva_ruta" ]] && rm -f "$ruta_limpia"
     fi
 
-    sudo mv -f "$temp_ruta" "$nueva_ruta"
-    sudo chown $USER:$USER "$nueva_ruta"
+    mv -f "$temp_ruta" "$nueva_ruta"
+    chown $USER:$USER "$nueva_ruta"
     
     echo "$nueva_ruta" >> "$registro"
   else
     echo "Error al procesar $ruta_limpia. Se mantiene el original."
-    sudo rm -f "$temp_ruta"
+    rm -f "$temp_ruta"
     ((fallidos++))
     informe_lineas+=("$(printf "%-35s | FALLÓ AL PROCESAR" "${ruta_limpia:0:35}")")
   fi
