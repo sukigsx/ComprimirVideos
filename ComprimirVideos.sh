@@ -340,7 +340,7 @@ else
     fi
 fi
 
-check_root "$@"
+#check_root "$@"
 
 
 sleep 2
